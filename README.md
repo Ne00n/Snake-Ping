@@ -12,6 +12,9 @@ apt-get -y install chromium-browser
 cp config.example.json config.json
 ```
 
+Debian 11 (bullseye) replaced `chromium-browser` with just `chromium`,
+so on that release and newer use `apt-get -y install chromium`.</br>
+
 **Known Bugs**<br />
 - May crash sometimes (fill a tiket, if it does)
 - Country Mapping may break depending on Plugin and Country
@@ -21,6 +24,12 @@ You may have to edit "executablePath" in the config.json</br>
 If you are using snap, the default should be fine.</br>
 
 **Examples**<br />
+
+Keep `snake.py` where it is and run it from inside the repository directory:
+the `Plugins` import is resolved relative to `snake.py` itself, while
+`config.json` and the `Plugins` listing are read relative to the current
+directory. A copied or moved `snake.py` run from elsewhere fails with
+`ModuleNotFoundError: No module named 'Plugins'`.</br>
 
 To Ping from all Nodes located in the Netherlands
 ```
